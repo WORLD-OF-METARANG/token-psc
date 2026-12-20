@@ -1,334 +1,236 @@
-# 🪙 PSC Token — Paradaise Supply Chain
+<!-- METARANG-7LANG-HEADER-START -->
+<div dir="ltr" lang="en-US" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+  <meta itemprop="name" content="WORLD-OF-METARANG / token-psc" />
+  <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/token-psc" />
+  <meta itemprop="programmingLanguage" content="Solidity ^0.8.20 (OpenZeppelin v5 ERC20, ERC20Burnable, ERC20Permit, AccessControl, ReentrancyGuard, SafeERC20, MerkleProof), Foundry" />
+  <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
+  <meta itemprop="inLanguage" content="en-US" />
 
-### A Sustainable ERC‑20 Token with Annual Release Algorithm & Smart Vesting
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Solidity](https://img.shields.io/badge/Solidity-0.8.20-black)](https://soliditylang.org/)
-[![OpenZeppelin](https://img.shields.io/badge/OpenZeppelin-v5.0-blue)](https://openzeppelin.com/)
-[![Hardhat](https://img.shields.io/badge/Hardhat-Ready-brightgreen)](https://hardhat.org/)
-[![Remix](https://img.shields.io/badge/Remix-Compatible-orange)](https://remix.ethereum.org/)
-[![Code Style](https://img.shields.io/badge/Code%20Style-Prettier-ff69b4)](https://prettier.io/)
-[![Gas Optimized](https://img.shields.io/badge/Gas-Optimized-success)](https://soliditylang.org/)
+**Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.ja.md)
+> **Governance Role (`blockchain-cryptography` · `REPO-031`):** Constitutional ERC-20 economic token suite for **World of MetaRang** (`REPO-031`, `Paradise Supply Chain` / `PSC`) targeting Arbitrum One (`chainId: 42161`). Implements an immutable `200,000,000 * 1e18` supply cap in `PSCToken` (`ERC20`, `ERC20Burnable`, `ERC20Permit`), a Year-1 `20,000,000` PSC launch allocation (`2M` team, `8M` founders, `2M` consultant, `4M` Merkle airdrop, `4M` Uniswap V3 public offering) plus `10%` annual exponential-decay emissions from remaining Treasury balance (`180M -> 162M -> 145.8M -> ...`) starting `INITIAL_RELEASE_DATE + 365 days` (Nov 2028) in `PSCTreasury`, a `10%` burn / `90%` treasury fee router in `SupplyChainModule`, and a `90`-day claim / `60`-day cliff / `365`-day linear vesting `MerkleAirdrop`. Trail of Bits `sharp-edges`/`insecure-defaults` audit verified 3 HIGH findings (`DEFAULT_ADMIN_ROLE` self-revocation lockout when `timelock == msg.sender`, two-step custody exact-balance brick & pre-launch release bypass, unbounded `OPERATOR_ROLE` allowance drain + `0/21` ABI mismatch in `blockchain-abi`) and 1 MEDIUM finding (broken Foundry test imports, missing Arbitrum `42161` config, `package.json.json` & CRLF).
+<!-- METARANG-7LANG-HEADER-END -->
 
----
+# `WORLD-OF-METARANG / token-psc` (Paradise Supply Chain ERC-20 Token, 10% Decay Treasury, Fee Burn Module & Merkle Airdrop)
 
-## 📌 Overview
+Constitutional ERC-20 economic token suite for **World of MetaRang** (`REPO-031`, `Paradise Supply Chain` / `PSC`) targeting Arbitrum One (`chainId: 42161`). Implements an immutable `200,000,000 * 1e18` supply cap in `PSCToken` (`ERC20`, `ERC20Burnable`, `ERC20Permit`), a Year-1 `20,000,000` PSC launch allocation (`2M` team, `8M` founders, `2M` consultant, `4M` Merkle airdrop, `4M` Uniswap V3 public offering) plus `10%` annual exponential-decay emissions from remaining Treasury balance (`180M -> 162M -> 145.8M -> ...`) starting `INITIAL_RELEASE_DATE + 365 days` (Nov 2028) in `PSCTreasury`, a `10%` burn / `90%` treasury fee router in `SupplyChainModule`, and a `90`-day claim / `60`-day cliff / `365`-day linear vesting `MerkleAirdrop`. Trail of Bits `sharp-edges`/`insecure-defaults` audit verified 3 HIGH findings (`DEFAULT_ADMIN_ROLE` self-revocation lockout when `timelock == msg.sender`, two-step custody exact-balance brick & pre-launch release bypass, unbounded `OPERATOR_ROLE` allowance drain + `0/21` ABI mismatch in `blockchain-abi`) and 1 MEDIUM finding (broken Foundry test imports, missing Arbitrum `42161` config, `package.json.json` & CRLF).
 
-**PSC (Paradaise Supply Chain)** is a production‑ready ERC‑20 token built for modern supply chain ecosystems. Unlike traditional token models with static vesting schedules, **PSC implements a sustainable annual release algorithm** that ensures long‑term stability, gradual liquidity, and aligned incentives for all stakeholders.
-
-The contract is **fully self‑contained** — all wallet addresses and allocations are hardcoded on‑chain, making deployment a one‑click process with zero configuration overhead.
-
----
-
-## ✨ Key Features
-
-| Feature | Description |
-|---------|-------------|
-| 🔄 **Annual Release Algorithm** | 10% of remaining supply is released every year, ensuring long‑term sustainability |
-| 👥 **57 Team Members** | Custom allocations per member (non‑uniform), fully transparent on‑chain |
-| 🎁 **Smart Airdrop** | 60‑day cliff + 1‑year linear vesting to prevent instant dumps |
-| 🏦 **Developer Wallet** | Receives 1% annually from year 2 onward (controlled by the owner) |
-| 🛡️ **Enterprise‑Grade Security** | `Pausable`, `ReentrancyGuard`, `SafeERC20`, and `Ownable` |
-| ⚡ **Gas Optimized** | Carefully tuned loops and `unchecked` blocks for minimal deployment cost |
-| 🔍 **Full Transparency** | Team names, addresses, and allocations are permanently stored on‑chain |
-| 📦 **One‑Click Deploy** | All addresses are hardcoded — just deploy and go! |
+> **Security & Public Repository Notice:** Never commit private keys, mnemonic seed phrases, production RPC keys, `.env` secrets, or unencrypted credentials to public branches, issues, or Pull Requests. Report smart-contract or DeFi vulnerabilities confidentially per `SECURITY.md`.
 
 ---
 
-## 🧱 Tokenomics
+## 1. Architectural Role & 4D Governance Taxonomy
 
-### 📊 Total Supply & Distribution
+Constitutional ERC-20 economic token suite for **World of MetaRang** (`REPO-031`, `Paradise Supply Chain` / `PSC`) targeting Arbitrum One (`chainId: 42161`). Implements an immutable `200,000,000 * 1e18` supply cap in `PSCToken` (`ERC20`, `ERC20Burnable`, `ERC20Permit`), a Year-1 `20,000,000` PSC launch allocation (`2M` team, `8M` founders, `2M` consultant, `4M` Merkle airdrop, `4M` Uniswap V3 public offering) plus `10%` annual exponential-decay emissions from remaining Treasury balance (`180M -> 162M -> 145.8M -> ...`) starting `INITIAL_RELEASE_DATE + 365 days` (Nov 2028) in `PSCTreasury`, a `10%` burn / `90%` treasury fee router in `SupplyChainModule`, and a `90`-day claim / `60`-day cliff / `365`-day linear vesting `MerkleAirdrop`. Trail of Bits `sharp-edges`/`insecure-defaults` audit verified 3 HIGH findings (`DEFAULT_ADMIN_ROLE` self-revocation lockout when `timelock == msg.sender`, two-step custody exact-balance brick & pre-launch release bypass, unbounded `OPERATOR_ROLE` allowance drain + `0/21` ABI mismatch in `blockchain-abi`) and 1 MEDIUM finding (broken Foundry test imports, missing Arbitrum `42161` config, `package.json.json` & CRLF).
 
-| Parameter | Value |
-|-----------|-------|
-| **Token Name** | Paradaise Supply Chain |
-| **Symbol** | PSC |
-| **Total Supply** | 200,000,000 PSC |
-| **Decimals** | 18 |
-| **Release Start Date** | August 23, 2027 (Shahrivar 1406) |
-| **Annual Release** | 10% of remaining supply |
-
----
-
-### 📋 Year 1 — Initial Distribution (10% of Total Supply)
-
-When the contract is deployed, the first 10% (20,000,000 PSC) is automatically distributed:
-
-| Category | Percentage | Amount (PSC) | Recipient |
-|----------|------------|--------------|-----------|
-| **Team Members** | 1% | 2,000,000 | 57 wallets (custom amounts) |
-| **Founders** | 5% | 10,000,000 | Hossein Ghadiri (5M) & Amir Madani Far (5M) |
-| **Airdrop** | 2% | 4,000,000 | Locked with 60‑day cliff + 1‑year vesting |
-| **Uniswap Initial Offering** | 2% | 4,000,000 | Hossein Ghadiri's wallet (for liquidity) |
+| Governance Dimension | Verified Ground-Truth Value | Canonical Reference |
+| :--- | :--- | :--- |
+| **Repository ID & Package** | `REPO-031` · `WORLD-OF-METARANG/token-psc` · `Metaverse-Rang-PSC-Governance-Coin` (v`1.0.0`) | `audit-engine/catalog/index-40-repos.json` |
+| **Dimension 1 — Science Branch** | `blockchain-cryptography` (Web3, Tokenomics, DeFi & Arbitrum ABI) | `audit-engine/catalog/index-40-repos.json` |
+| **Dimension 2 — Execution Plane** | OnChain-Web3-Arbitrum (`arbitrum-one-smart-contract`) | `repo-topology/topology/repos.json` |
+| **Dimension 3 — Criticality Tier** | `Tier-0-Constitutional` | `executive-specs/architecture/org-40-taxonomy.json` |
+| **Dimension 4 — Audit Version & Readiness** | `AUDIT-v2026.12.19-R3` · **`83%`** | `audit-engine` Forensic Vault |
+| **Baseline Commit SHA (`origin/main`)** | `60164d31087a9c49d3248d5874251ced2559107b` | `git rev-parse origin/main` |
+| **Codebase Footprint** | `22` tracked files · `4` production `.sol` contracts (`652` code LOC) · `1` Foundry test file (`335` test LOC, `10` cases — uncompilable import paths) · `30` indexed symbols | Direct AST & Git scan of `origin/main` |
+| **Web3 & ABI Audit Posture** | `REQUIRES_HIGH_SECURITY_AND_ABI_REMEDIATION` · `200,000,000` PSC fixed cap · `10%` annual exponential decay · `0/21` ABI overlap with `blockchain-abi` | `audit-engine` Stage `stage8a-web3` |
+| **License & Ownership** | `AGPL-3.0-only` (root `LICENSE`; `.sol` headers declare `MIT`) · CODEOWNER `@hosseinqadiri` | `LICENSE`, `.github/CODEOWNERS` |
+| **Atomic-Lock Peers** | `blockchain-abi`, `defi-uniswap-liquidity`, `shared-contracts`, `shared-sdk`, `ci-actions` | Cross-repo dependency mesh |
+| **Primary Domains & Bale Group** | `metarang.com`, `arbiscan.io (Arbitrum One 42161)` · `repo:token-psc` (`team_chat_id: 5502951929`) | `github-bale-router/kv-seed.json` |
 
 ---
 
-### 📆 Annual Releases (Year 2 and Beyond)
+## 2. Cross-Repository Architecture & Arbitrum One (`42161`) Topology
 
-From year 2 onward, the owner calls `releaseAnnual()` once every 365 days to release 10% of the **remaining supply**:
+### 2.1 Cross-Repository Dependency & Blast-Radius Flowchart
 
-| Category | Percentage (of remaining supply) | Recipient |
-|----------|----------------------------------|-----------|
-| **Developer Wallet** | 1% | `0xb0E70A61D6395398c1AE9C417d2604418417e414` |
-| **Founders** | 5% | Hossein Ghadiri (2.5%) & Amir Madani Far (2.5%) |
-| **Public Distribution** | 4% | Hossein Ghadiri's wallet (for Uniswap liquidity) |
+```mermaid
+flowchart LR
+    DEP["Deployer EOA"] -->|"constructor: mint 200M PSC + setTreasury() [SEC-PSC-02]"| PSC["PSCToken (ERC20 + Burnable + Permit)"]
+    PSC -->|"One-time 200M PSC transfer"| TR["PSCTreasury (AccessControl + ReentrancyGuard)"]
+    TR -->|"Year-1: 4M PSC (2% IPO)"| DEFI["defi-uniswap-liquidity (4M PSC : 3.0 ETH)"]
+    TR -->|"Year-1: 4M PSC"| AIR["MerkleAirdrop (90d claim / 60d cliff / 365d vest)"]
+    TR -->|"Year-1: 12M PSC (2M Team, 8M Founders, 2M Consultant)"| STAKE["Core Stakeholder Wallets"]
+    TR -->|"Year 2+ (Nov 2028): 10% Annual Decay (10/40/10/40)"| ANNUAL["Dev 10% · Founders 40% · Cons 10% · Public 40%"]
+    SCM["SupplyChainModule (OPERATOR_ROLE)"] -->|"10% burn() / 90% recycle to Treasury [SEC-PSC-03]"| TR
+    PSC -.->|"0/21 ABI Mismatch [SEC-PSC-03 / SEC-ABI-01]"| ABI["blockchain-abi (PSC_ABI.json.txt = StepVestingWallet)"]
+```
 
-> 💡 **Why "remaining supply"?** This model ensures the token never experiences sudden inflation spikes. As the supply decreases over time, the absolute amount released each year gradually shrinks, creating a natural deflationary pressure.
+### 2.2 On-Chain Execution, Custody & ABI Verification Sequence
+
+```mermaid
+sequenceDiagram
+    participant Dep as Deployer / Timelock
+    participant Token as PSCToken (200M Cap)
+    participant Treas as PSCTreasury
+    participant Mod as SupplyChainModule
+    participant Air as MerkleAirdrop
+    Dep->>Token: deploy() -> mint 200,000,000 * 1e18 PSC to deployer
+    Dep->>Token: setTreasury(address(PSCTreasury)) [one-time]
+    Token->>Treas: transfer(200,000,000 PSC)
+    Dep->>Treas: initialize(timelock, airdrop, teamWallets[58], teamAmounts)
+    Treas->>Air: safeTransfer(4,000,000 PSC)
+    Note over Treas: 180,000,000 PSC remains -> Year 2 (Nov 2028): 18M, Year 3: 16.2M, Year 4: 14.58M
+    Dep->>Mod: processFeeWithPermit(payer, amount, deadline, v, r, s)
+    Mod->>Token: burn(10%) & safeTransfer(PSCTreasury, 90%)
+```
 
 ---
 
-## 👥 Team Members — Full On‑Chain Disclosure
+## 3. Codebase Anatomy & Complete Exported Symbols Matrix
 
-All **57 team members** are hardcoded in the contract with their exact allocations. Below is a sample:
+### 3.1 Verified Repository Directory Layout
 
-| # | Name | Role | Allocation (PSC) |
-|---|------|------|------------------|
-| 1 | Abbas Ajorlo | Development Lead | 52,390.54555 |
-| 2 | Ali Khani | Development | 40,013.94255 |
-| 3 | Ramtin Golben | Backend | 14,262.09495 |
-| 4 | Mohammad Amir Kheradmand | Backend | 14,232.24058 |
-| 5 | Mahan Jamali | Backend | 14,033.21146 |
-| ... | ... | ... | ... |
-| 55 | Parsa Abolhasani Rad | Blockchain Developer | 33,083.61530 |
-| 56 | Mohammad Ghiasvand | Blockchain Developer | 24,603.03982 |
-| 57 | Ali Nasirloo | Blockchain Developer | 31,251.16525 |
+```text
+token-psc/
+├── .github/
+│   ├── CODEOWNERS                      # Canonical @hosseinqadiri ownership
+│   └── workflows/metarang-core.yml     # ci-actions@v2 caller (ai-spec-gate.needs drift -> SEC-PSC-04)
+├── src/
+│   ├── ParadiseSupplyChain.sol         # PSCToken (60 LOC, CRLF): ERC20 + ERC20Burnable + ERC20Permit, 200M cap
+│   ├── PSCTreasury.sol                 # PSCTreasury (277 LOC, CRLF): Year-1 20M + 10% annual decay (Nov 2028)
+│   ├── SupplyChainModule.sol           # SupplyChainModule (119 LOC, CRLF): 10% burn / 90% Treasury fee module
+│   ├── MerkleAirdrop.sol               # MerkleAirdrop (196 LOC, CRLF): 90d claim, 60d cliff, 365d vest, 180d clawback
+│   ├── testPSC.t.sol                   # Foundry tests (335 LOC, 10 cases — broken ../src/contracts/* imports)
+│   └── foundry_unit_tests.md           # Legacy unit test documentation
+├── lib/
+│   ├── forge-std/                      # Empty uninitialized submodule
+│   └── openzeppelin-contracts/         # Empty uninitialized submodule
+├── foundry.toml                        # src="src", out="out", libs=["lib"]
+├── .env.example                        # Legacy ETH Mainnet/Sepolia RPCs (missing Arbitrum 42161 -> SEC-PSC-04)
+├── package.json.json                   # Broken double-extension file referencing deleted scripts -> SEC-PSC-04
+├── LICENSE                             # GNU AGPL-3.0-only (conflicts with MIT SPDX headers)
+└── README.md                           # 7-language synchronized documentation
+```
 
-> 🔍 **Anyone can verify** by calling `getTeamMembers()` and `getTeamAllocation(address)` on the contract.
+### 3.2 Complete Exported Contracts, Functions & Symbols (AST Ground-Truth)
+
+Full `30`-entry AST symbol snapshot archived in `WORLD-OF-METARANG/code-graph/snapshots/repos/token-psc.symbols.json`:
+
+| Symbol / Contract / Artifact | Kind | Source File & Line |
+| :--- | :--- | :--- |
+| `PSCToken` | `contract` | `src/ParadiseSupplyChain.sol:14` |
+| `PSCToken.TOTAL_SUPPLY` | `constant` | `src/ParadiseSupplyChain.sol:20` |
+| `PSCToken.setTreasury` | `function` | `src/ParadiseSupplyChain.sol:39` |
+| `PSCToken.treasurySet` | `function` | `src/ParadiseSupplyChain.sol:57` |
+| `PSCTreasury` | `contract` | `src/PSCTreasury.sol:13` |
+| `PSCTreasury.EXECUTOR_ROLE` | `constant` | `src/PSCTreasury.sol:26` |
+| `PSCTreasury.TIMELOCK_ROLE` | `constant` | `src/PSCTreasury.sol:27` |
+| `PSCTreasury.ANNUAL_RELEASE_BPS` | `constant` | `src/PSCTreasury.sol:31` |
+| `PSCTreasury.INITIAL_RELEASE_DATE` | `constant` | `src/PSCTreasury.sol:39` |
+| `PSCTreasury.initialize` | `function` | `src/PSCTreasury.sol:127` |
+| `PSCTreasury.updateWallets` | `function` | `src/PSCTreasury.sol:180` |
+| `PSCTreasury.releaseAnnual` | `function` | `src/PSCTreasury.sol:210` |
+| `PSCTreasury.rescueTokens` | `function` | `src/PSCTreasury.sol:255` |
+| `PSCTreasury.getRemainingSupply` | `function` | `src/PSCTreasury.sol:266` |
+| `PSCTreasury.getTimeUntilNextRelease` | `function` | `src/PSCTreasury.sol:270` |
+| `SupplyChainModule` | `contract` | `src/SupplyChainModule.sol:15` |
+| `SupplyChainModule.OPERATOR_ROLE` | `constant` | `src/SupplyChainModule.sol:24` |
+| `SupplyChainModule.BURN_BPS` | `constant` | `src/SupplyChainModule.sol:27` |
+| `SupplyChainModule.processFee` | `function` | `src/SupplyChainModule.sol:62` |
+| `SupplyChainModule.processFeeWithPermit` | `function` | `src/SupplyChainModule.sol:69` |
+| `SupplyChainModule.rescueTokens` | `function` | `src/SupplyChainModule.sol:90` |
+| `MerkleAirdrop` | `contract` | `src/MerkleAirdrop.sol:15` |
+| `MerkleAirdrop.initializeAirdrop` | `function` | `src/MerkleAirdrop.sol:72` |
+| `MerkleAirdrop.claimAirdrop` | `function` | `src/MerkleAirdrop.sol:93` |
+| `MerkleAirdrop.releaseVested` | `function` | `src/MerkleAirdrop.sol:116` |
+| `MerkleAirdrop.executeClawback` | `function` | `src/MerkleAirdrop.sol:134` |
+| `MerkleAirdrop.rescueTokens` | `function` | `src/MerkleAirdrop.sol:156` |
+| `MerkleAirdrop.getClaimableAmount` | `function` | `src/MerkleAirdrop.sol:193` |
+| `PSCTest` | `test_contract` | `src/testPSC.t.sol:17` |
+| `MetaRang Unified Governance & CI` | `workflow` | `.github/workflows/metarang-core.yml:5` |
 
 ---
 
-## 🎁 Airdrop Mechanism — Smart Vesting
+## 4. Contracts, Tokenomics & 3-Way ABI Parity Verification
 
-The airdrop is designed to prevent instant selling pressure and reward long‑term believers.
+### 4.1 Cross-Repository Contract, Tokenomics & ABI Parity Matrix
 
-### 📐 Parameters
+| Contract / Peer Surface | Interface / Specification | Audit Verification Status (`AUDIT-v2026.12.19-R3`) |
+| :--- | :--- | :--- |
+| `PSCToken` (`src/ParadiseSupplyChain.sol`) | ERC-20 + ERC-20Burnable + ERC-20Permit (`200,000,000 * 1e18` cap, `setTreasury`) | CHARTER CAP VERIFIED; `SEC-PSC-02` (`setTreasury` checks `balance == 0` instead of `== TOTAL_SUPPLY`) |
+| `PSCTreasury` (`src/PSCTreasury.sol`) | Year-1 `20M` PSC (`2M/8M/2M/4M/4M`) + `10%` annual decay from `1825545600 + 365d` | DECAY MATH VERIFIED (`18M`, `16.2M`, `14.58M`, `13.122M`, `11.8098M`); `SEC-PSC-01` & `SEC-PSC-02` active |
+| `SupplyChainModule` (`src/SupplyChainModule.sol`) | `OPERATOR_ROLE` fee collection (`10%` burn / `90%` Treasury) + EIP-2612 permit fallback | PARTIAL (`SEC-PSC-03`: compromised operator can drain any user allowance; invalid permit silently falls back) |
+| `MerkleAirdrop` (`src/MerkleAirdrop.sol`) | Double-hashed OpenZeppelin leaf, `90d` claim, `60d` cliff, `365d` linear vest, `605d` clawback | PARTIAL (`SEC-PSC-01`: `_timelock == msg.sender` lockout; leaf lacks `block.chainid` & `address(this)`) |
+| `blockchain-abi` (`PSCToken.abi.json`) | Published `PSCToken` ABI (`PSC_ABI.json.txt` -> `dist/abis/PSCToken.abi.json`) | BROKEN (`0/21` functions match: published ABI is legacy `StepVestingWallet`; Treasury/Module/Airdrop absent) |
+| `defi-uniswap-liquidity` (`scripts/uniswap-config.js`) | Year-1 `PUBLIC_OFFERING_AMOUNT` (`4,000,000` PSC) -> `4,000,000 PSC : 3.0 ETH` pool | ALIGNED IN `scripts/uniswap-config.js`; DIVERGENT IN STALE ROOT `uniswap-config.js` (`1,000,000` PSC) |
 
-| Parameter | Value |
-|-----------|-------|
-| **Total Airdrop Pool** | 4,000,000 PSC (2% of total supply) |
-| **Max Recipients** | 1,000 users |
-| **Cliff (Lock Period)** | 60 days (no withdrawals) |
-| **Vesting Duration** | 1 year (365 days) after cliff |
-| **Release Schedule** | Linear (daily) |
+### 4.2 Canonical Integration, Verification & ABI Usage Snippet
 
-### 📈 How It Works
+```solidity
+// Verified PSC Annual Decay Math (PSCTreasury.sol:218-233)
+// Year 1 Launch (Nov 6, 2027 = 1825545600): 20,000,000 PSC distributed -> 180,000,000 PSC locked
+// Year 2 (Nov 5, 2028): 10% of 180,000,000 = 18,000,000 PSC (Dev 1.8M | F1 3.6M | F2 3.6M | Cons 1.8M | Pub 7.2M)
+// Year 3: 10% of 162,000,000 = 16,200,000 PSC -> 145,800,000 PSC remaining
+// Year 4: 10% of 145,800,000 = 14,580,000 PSC -> 131,220,000 PSC remaining
 
-1. **Day 1** — Airdrop is distributed (tokens are locked in the contract).
-2. **Day 1–60** — Recipients cannot withdraw anything (Cliff period).
-3. **Day 61** — Vesting begins. Tokens unlock linearly every day.
-4. **Day 61–425** — Recipients can claim their vested tokens at any time.
-5. **Day 426+** — All tokens are fully claimable.
-
-
-🧮 Formula
-Elapsed = block.timestamp - vestingStartTime
-
-IF Elapsed < 60 days → 0 claimable
-IF Elapsed >= 60 + 365 days → full allocation claimable
-ELSE:
-    vestingElapsed = Elapsed - 60 days
-    vestedPercentage = vestingElapsed / 365 days
-    claimable = totalAllocation × vestedPercentage − alreadyClaimed
-
-
-
-    💻 User Actions
-Step	Action
-1	Owner calls distributeAirdrop(address[]) with list of recipients
-2	Recipients wait 60 days
-3	Recipients call claimAirdrop() to withdraw vested tokens
-4	(Optional) Check status via getClaimableAmount(address)
-
-
-🛡️ Security Features
-Feature	Description
-ReentrancyGuard	Protects against re‑entrancy attacks on all sensitive functions
-Pausable	Emergency stop for all transfers (only owner)
-SafeERC20	Safe token transfers with return value checks
-Ownable	Access control — sensitive functions are onlyOwner
-Rescue Tokens	Owner can recover accidentally sent tokens (but cannot touch locked tokens)
-Input Validation	All addresses are validated against address(0)
-Total Supply Validation	Automatic check that team allocation equals exactly 1% of total supply
-
-
-🛠️ Technology Stack
-Layer	Technology
-Smart Contract	Solidity ^0.8.20
-Libraries	OpenZeppelin Contracts v5.0
-Testing	Hardhat / Foundry
-Deployment	Hardhat / Remix IDE
-Security Analysis	Slither, MythX (recommended)
-Wallet Support	MetaMask, WalletConnect, any Web3 wallet
-
-
-🚀 Deployment Guide
-Prerequisites
-Node.js (v18+)
-
-npm or yarn
-
-MetaMask (or any Web3 wallet)
-
-Quick Start with Remix
-Open Remix IDE
-Create a new file: PSC.sol
-Paste the contract code
-Compile with Solidity 0.8.20
-Set Gas Limit to 5,000,000
-Click Deploy (no parameters needed!)
-Confirm transaction in your wallet
-
-
-Hardhat Deployment
-# Clone the repository
-git clone https://github.com/yourusername/psc-token.git
-cd psc-token
-# Install dependencies
-npm install
-# Compile
-npx hardhat compile
-# Deploy to Sepolia
-npx hardhat run scripts/deploy.js --network sepolia
-# Deploy to Mainnet
-npx hardhat run scripts/deploy.js --network mainnet
-
-
-Deployment Script (scripts/deploy.js)
-const hre = require("hardhat");
-
-async function main() {
-  const PSC = await hre.ethers.getContractFactory("PSC");
-  const psc = await PSC.deploy();
-  await psc.waitForDeployment();
-
-  console.log("PSC deployed to:", await psc.getAddress());
+// Required P0 Guard (MR-PSC-01-SECURITY-HARDEN) in PSCTreasury.initialize() & MerkleAirdrop.initializeAirdrop():
+if (timelockAddress == address(0) || timelockAddress == msg.sender || timelockAddress.code.length == 0) {
+    revert InvalidParameters();
 }
+```
 
-main().catch(console.error);
+---
 
-🔍 Contract Functions
-Admin Functions (onlyOwner)
-Function	Description
-pause()	Pause all transfers (emergency)
-unpause()	Resume transfers
-releaseAnnual()	Release 10% of remaining supply (once per year)
-setDeveloperWallet(address)	Update developer wallet address
-setFounderWallets(address, address)	Update founder addresses
-setPublicWallets(address, address)	Update public offering & distribution wallets
-distributeAirdrop(address[])	Distribute airdrop to up to 1000 users (one‑time)
+## 5. Exact Install, Sync, Build & Local Verification Commands
 
+```bash
+# 1. Inspect Solidity sources and tokenomics constants (read-only verification)
+python3 -c "import pathlib; fs=sorted(pathlib.Path('src').glob('*.sol')); print(len(fs), [f.name for f in fs])"
+grep -n "TOTAL_SUPPLY\|ANNUAL_RELEASE_BPS\|INITIAL_RELEASE_DATE" src/ParadiseSupplyChain.sol src/PSCTreasury.sol
 
-View Functions (Public)
-Function	Description
-getRemainingSupply()	Total supply still locked in the contract
-getTimeUntilNextRelease()	Seconds remaining until next annual release
-getCirculatingSupply()	Total supply minus locked tokens
-getTeamMembers()	Array of all 57 team member addresses
-getTeamMembersCount()	Number of team members (57)
-getTeamAllocation(address)	Token allocation for a specific team member
-getAirdropInfo(address)	Vesting info: total, claimed, start time
-getAirdropRecipientsCount()	Number of airdrop recipients
-canClaimAirdrop(address)	Check if a user can claim
-getClaimableAmount(address)	Amount currently available to claim
-getAirdropAmountPerRecipient(uint256)	Amount per recipient for a given count
+# 2. Check CRLF line endings on existing contracts (documented in SEC-PSC-04)
+python3 -c "import pathlib; print([str(p) for p in sorted(pathlib.Path('src').glob('*.sol')) if b'\r\n' in p.read_bytes()])"
 
+# 3. After MR-PSC-02-FOUNDRY-ARB-ABI initializes submodules & fixes test paths:
+# git submodule update --init --recursive && forge build --sizes && forge test -vvv
+```
 
-User Functions
-Function	Description
-claimAirdrop()	Claim vested airdrop tokens
+---
 
+## 6. Environment, Network (`42161`) & Security Configuration Matrix
 
-📄 Contract Verification (Etherscan)
-Because all addresses are hardcoded, verification is super simple:
-# Verify on Sepolia
-npx hardhat verify --network sepolia DEPLOYED_CONTRACT_ADDRESS
+| Config Key / Parameter | Scope / Network Plane | Operational Role & Security Boundary |
+| :--- | :--- | :--- |
+| `MAINNET_RPC_URL` / `SEPOLIA_RPC_URL` | `.env.example:2-3` (Legacy Ethereum) | DRIFT (`SEC-PSC-04`): Must be migrated to `ARBITRUM_ONE_RPC_URL` (`chainId: 42161`) and `ARBITRUM_SEPOLIA_RPC_URL` (`421614`). |
+| `PSC_MAINNET_ADDRESS` | `.env.example:6` | Placeholder (`0x...`); replace with verified Arbitrum One `PSCToken` deployment address after P0 audit. |
+| `PRIVATE_KEY` | `.env.example:10` (Deployer) | Never commit live keys; production deployment must use hardware signer / Gnosis Safe + TimelockController. |
+| `INITIAL_RELEASE_DATE` | `src/PSCTreasury.sol:39` (`1825545600`) | Hardcoded Nov 6, 2027 00:00:00 UTC; Year-2 release unlocks `+ 365 days` (`1857081600`, Nov 5, 2028 UTC). |
+| `ANNUAL_RELEASE_BPS` | `src/PSCTreasury.sol:31` (`1000`) | Immutable `10.00%` of current Treasury balance; split `10%` Dev / `40%` Founders / `10%` Consultant / `40%` Public. |
 
-# Verify on Mainnet
-npx hardhat verify --network mainnet DEPLOYED_CONTRACT_ADDRESS
+---
 
+## 7. Zero-Override 4-Gate `ci-actions@v2` Governance & Active Audit Findings
 
-📂 Project Structure
-psc-token/
-├── contracts/
-│   └── PSC.sol              # Main contract (fully self‑contained)
-├── scripts/
-│   ├── deploy.js            # Deployment script
-│   └── verify.js            # Verification script
-├── test/
-│   └── PSC.test.js          # Unit tests
-├── hardhat.config.js
-├── package.json
-└── README.md
+### 7.1 Four Mandatory Zero-Override CI/CD Hard Gates
 
+| Hard Gate | Reusable Workflow (`ci-actions@v2`) | Deterministic Enforcement Scope |
+| :--- | :--- | :--- |
+| Gate 1: `governance` | `reusable-pr-governance.yml@v2` | Validates Conventional Commit PR title, `Signed-off-by` DCO footer, `Citizen-ID` (`HM-\d{4,10}`), `Task-UID`, and `Closes WORLD-OF-METARANG/<repo>#<num>` linkage. |
+| Gate 2: `auto-ci` + `domain-pr-gates` | `reusable-auto-ci.yml@v2` & `reusable-domain-pr-gates.yml@v2` | Executes stack detection, Foundry/Solidity/Node/JSON verification, ABI schema checks, and strict LF line-ending validation. |
+| Gate 3: `security-gate` | `reusable-security-gate.yml@v2` | Runs Gitleaks secret scanning, Semgrep SAST, Trivy dependency/CVE scanning, 40-char Action SHA pinning enforcement, and AI Red-Team audit under Zero-Override policy. |
+| Gate 4: `ai-spec-gate` | `reusable-ai-spec-gate.yml@v2` | Audits line-by-line PR diff compliance against the linked `task-hub` mandatory specification and bilingual `docs/tasks/<TASK-UID>/README.md` handoff deliverable. |
 
-🧪 Testing
-# Run all tests
-npx hardhat test
+### 7.2 Active Smart-Contract, `sharp-edges`, `insecure-defaults` & CI Watchlist (`AUDIT-v2026.12.19-R3`)
 
-# Run with gas report
-npx hardhat test --gas
+| Finding ID | Severity | File:Line Anchor & Commit Attribution | Verified Forensic Evidence & Impact |
+| :--- | :---: | :--- | :--- |
+| `SEC-PSC-01` | **HIGH** | `src/PSCTreasury.sol:171-175; src/MerkleAirdrop.sol:86-88` (`ef0af3af | 2026-11-17 | Parsa.Rad | Add files via upload (#10)`) | **Admin self-revocation lockout sharp-edge (`timelock == msg.sender`) and missing timelock contract check** — Both `PSCTreasury.initialize()` (lines 171-175) and `MerkleAirdrop.initializeAirdrop()` (lines 86-88) call `_grantRole(DEFAULT_ADMIN_ROLE, timelock)` and immediately call `_revokeRole(DEFAULT_ADMIN_ROLE, msg.sender)`. If `timelock == msg.sender`, `DEFAULT_ADMIN_ROLE` is permanently revoked from the only administrator (irrecoverable lockout). Neither function validates `timelock.code.length > 0`, allowing an EOA to control `updateWallets()`, `rescueTokens()`, and `executeClawback()` without a real TimelockController. |
+| `SEC-PSC-02` | **HIGH** | `src/ParadiseSupplyChain.sol:32,39-52; src/PSCTreasury.sol:139,210-253` (`ef0af3af | 2026-11-17 | Parsa.Rad | Add files via upload (#10)`) | **Two-step custody race, exact-balance `initialize()` brick, pre-launch distribution bypass & dust release edge case** — `PSCToken` mints all `200,000,000 * 1e18` PSC to deployer EOA; `setTreasury()` checks only `balance == 0` instead of `balance == TOTAL_SUPPLY`, while `PSCTreasury.initialize()` enforces strict equality `balanceOf(address(this)) != TOTAL_SUPPLY_CAP`, so any 1-wei transfer/burn or premature fee transfer bricks initialization forever. `initialize()` also omits `block.timestamp >= INITIAL_RELEASE_DATE` (allowing early release of 20M PSC before Nov 6, 2027), and `releaseAnnual()` omits `if (annualAmount == 0) revert` when `currentBalance < 10`. |
+| `SEC-PSC-03` | **HIGH** | `src/SupplyChainModule.sol:62-88; blockchain-abi/PSC_ABI.json.txt` (`ef0af3af | 2026-11-17 | Parsa.Rad (#10); e46f869d | 2026-06-16 | Parsa.Rad`) | **Unbounded `OPERATOR_ROLE` allowance drain surface & `0/21` ABI mismatch in `blockchain-abi`** — `SupplyChainModule.processFee()` and `processFeeWithPermit()` allow `OPERATOR_ROLE` to pull any pre-approved PSC balance from `payer` (burning 10%, sending 90% to Treasury), and the `catch` fallback silently proceeds on invalid/expired permit signatures whenever allowance suffices — creating catastrophic blast radius if users grant unlimited approvals and an operator key leaks. Additionally, `blockchain-abi/dist/abis/PSCToken.abi.json` is actually a `StepVestingWallet` ABI (`0/21` overlap with `PSCToken`), and `PSCTreasury`/`SupplyChainModule`/`MerkleAirdrop` have zero ABIs. |
+| `SEC-PSC-04` | **MEDIUM** | `src/testPSC.t.sol:5-8; .env.example:2-7; package.json.json:1-5; .github/workflows/metarang-core.yml:34` (`667277d5 | 2026-11-18 | Parsa.Rad (#13); 41217b67 | 2026-11-18 | theAwmin (#24); ef1a4ae1 | 2026-09-30 | Parsa.Rad; 60164d31 | 2026-12-17 | hosseinqadiri`) | **Uncompilable Foundry test paths, broken `package.json.json`, missing Arbitrum One `42161` config, CRLF line endings & CI queue drift** — `src/testPSC.t.sol` sits in `src/` with nonexistent `../src/contracts/*.sol` imports and empty submodules (`lib/forge-std`, `lib/openzeppelin-contracts`); `.env.example` configures Ethereum Mainnet/Sepolia instead of Arbitrum One (`42161`); `package.json.json` has a double extension pointing to deleted scripts; all 4 `.sol` files have `CRLF` (`\r\n`) and `SPDX-License-Identifier: MIT` vs root `AGPL-3.0`; and `.github/workflows/metarang-core.yml:34` sets `ai-spec-gate.needs: [governance]` instead of `[governance, security-gate]`. |
 
-# Run coverage
-npx hardhat coverage
+---
 
-# Run specific test file
-npx hardhat test test/PSC.test.js
+## 8. `task-hub` Issue-First Workflow, XP Attribution & 5 Governance Vaults
 
+Every smart-contract, DeFi script, ABI, or documentation change across the 40-repository **World of MetaRang** ecosystem follows a strict single-point-of-entry lifecycle governed by `WORLD-OF-METARANG/task-hub`. Direct pushes to `main` are strictly forbidden. Contributors resolve an approved `Task-UID` under `task-hub`, attach the target repository sub-issue via GitHub's native Sub-Issues API before pushing any branch, sign every commit with DCO (`git commit -s`), document deliverables in bilingual `docs/tasks/<TASK-UID>/README.md`, and open a Pull Request using the 4-section bilingual XP Ledger template. Upon squash-merge, `task-hub` computes verified engineering XP, updates the contributor's verifiable international open-source resume, and broadcasts a signed 11-field receipt to the repository's Bale working group.
 
-📊 Technical Specifications
-Parameter	Value
-Token Name	Paradaise Supply Chain
-Symbol	PSC
-Total Supply	200,000,000 (with 18 decimals)
-Solidity Version	0.8.20
-Recommended Network	Sepolia (test) / Ethereum Mainnet
-Estimated Gas (Deploy)	~4,500,000 – 5,500,000
-Max Airdrop Recipients	1,000
-Airdrop Cliff	60 days
-Airdrop Vesting	365 days
-Annual Release	10% of remaining supply
+**Synchronized 5-Vault Governance Archive (`AUDIT-v2026.12.19-R3` · `37/40` Coverage):**
+- **Vault 1 (`audit-engine`):** `catalog/blockchain-cryptography/token-psc/FORENSIC_DOSSIER.md` & `technical-analysis.json` (`v2.3.0`)
+- **Vault 2 (`code-graph`):** `snapshots/repos/token-psc.symbols.json` (`30` entries)
+- **Vault 3 (`repo-topology`):** `topology/agents-guides/token-psc.GEMINI.md` (mirrored to root `GEMINI.md`)
+- **Vault 4 (`executive-specs`):** `architecture/dossiers/blockchain-cryptography/token-psc-charter.md`
+- **Vault 5 (`metarang-media`):** `geo-dossiers/token-psc.md` (`Schema.org/SoftwareSourceCode`)
 
-
-👨‍💻 Core Team
-Name	Role
-Hossein Ghadiri	Founder — Concept Creator
-Amir Madani Far	Founder — Concept Creator
-Abbas Ajorlo	Development Lead
-Parsa Abolhasani Rad	Blockchain Developer
-Ali Nasirloo	Blockchain Developer
-Mohammad Ghiasvand	Blockchain Developer
-👥 Full list of 57 team members is available on‑chain via getTeamMembers().
-
-
-🤝 Contributing
-We welcome contributions from the community!
-Fork the repository
-Create a feature branch (git checkout -b feature/amazing)
-Commit your changes (git commit -m 'Add amazing feature')
-Push to the branch (git push origin feature/amazing)
-Open a Pull Request
-
-
-Code Style
-Follow Solidity best practices
-Use unchecked for gas optimization where safe
-Write tests for new features
-Update documentation
-
-📄 License
-This project is licensed under the GPL-3.0 License — see the LICENSE file for details.
-
-🌐 Links & Resources
-Solidity Documentation
-OpenZeppelin Documentation
-Sepolia Etherscan
-Uniswap
-Etherscan
-Hardhat Documentation
-
-
-⭐ Show Your Support
-If this project has been helpful to you, please give it a ⭐ on GitHub!
-
-
-Last Updated: August 2026
+</div>
