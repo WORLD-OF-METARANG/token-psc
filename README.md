@@ -1,15 +1,18 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<div dir="ltr" lang="en-US" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+<!-- METARANG-DOC-REV: 2026-12-20T20:32:07Z | 0ec59401b033 -->
+<div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / token-psc" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/token-psc" />
   <meta itemprop="programmingLanguage" content="Solidity ^0.8.20 (OpenZeppelin v5 ERC20, ERC20Burnable, ERC20Permit, AccessControl, ReentrancyGuard, SafeERC20, MerkleProof), Foundry" />
   <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
   <meta itemprop="inLanguage" content="en-US" />
+</div>
 
 ![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/token-psc/blob/main/docs/i18n/README.ja.md)
-> **Governance Role (`blockchain-cryptography` · `REPO-031`):** Constitutional ERC-20 economic token suite for **World of MetaRang** (`REPO-031`, `Paradise Supply Chain` / `PSC`) targeting Arbitrum One (`chainId: 42161`). Implements an immutable `200,000,000 * 1e18` supply cap in `PSCToken` (`ERC20`, `ERC20Burnable`, `ERC20Permit`), a Year-1 `20,000,000` PSC launch allocation (`2M` team, `8M` founders, `2M` consultant, `4M` Merkle airdrop, `4M` Uniswap V3 public offering) plus `10%` annual exponential-decay emissions from remaining Treasury balance (`180M -> 162M -> 145.8M -> ...`) starting `INITIAL_RELEASE_DATE + 365 days` (Nov 2028) in `PSCTreasury`, a `10%` burn / `90%` treasury fee router in `SupplyChainModule`, and a `90`-day claim / `60`-day cliff / `365`-day linear vesting `MerkleAirdrop`. Trail of Bits `sharp-edges`/`insecure-defaults` audit verified 3 HIGH findings (`DEFAULT_ADMIN_ROLE` self-revocation lockout when `timelock == msg.sender`, two-step custody exact-balance brick & pre-launch release bypass, unbounded `OPERATOR_ROLE` allowance drain + `0/21` ABI mismatch in `blockchain-abi`) and 1 MEDIUM finding (broken Foundry test imports, missing Arbitrum `42161` config, `package.json.json` & CRLF).
+
+> **Architectural Role (`blockchain-cryptography` · `REPO-031`):** PSC (Paradise Supply Chain) is a production‑ready ERC‑20 token built for modern supply chain ecosystems. Unlike traditional token models with static vesting schedules, PSC implements a sustainable annual release algor...
 <!-- METARANG-7LANG-HEADER-END -->
 
 # `WORLD-OF-METARANG / token-psc` (Paradise Supply Chain ERC-20 Token, 10% Decay Treasury, Fee Burn Module & Merkle Airdrop)
@@ -232,5 +235,3 @@ Every smart-contract, DeFi script, ABI, or documentation change across the 40-re
 - **Vault 3 (`repo-topology`):** `topology/agents-guides/token-psc.GEMINI.md` (mirrored to root `GEMINI.md`)
 - **Vault 4 (`executive-specs`):** `architecture/dossiers/blockchain-cryptography/token-psc-charter.md`
 - **Vault 5 (`metarang-media`):** `geo-dossiers/token-psc.md` (`Schema.org/SoftwareSourceCode`)
-
-</div>
